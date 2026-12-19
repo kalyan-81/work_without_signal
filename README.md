@@ -59,12 +59,4 @@ test/
   widget_test.dart                # End-to-end widget tests for both screens
 ```
 
-## What I'd Change / Do Next
 
-**One thing I'd change:** Replace the single JSON blob in `SharedPreferences` with **SQLite (Drift)** so updates touch a single row instead of rewriting the full list on every state change, and writes are atomic under sudden power loss.
-
-**Next steps for production:**
-1. **Real connectivity + background sync**: pair `connectivity_plus` with WorkManager (Android) / BGTaskScheduler (iOS) so queued visits flush even when the app isn't open.
-2. **Real API & two-phase photo upload**: replace `StubSyncClient` with an authenticated HTTP client using an `Idempotency-Key` header, uploading shop-front photos via presigned URLs separately from visit metadata.
-3. **Visit history & editing**: add a toggle to browse previous days and edit unsynced visits before upload.
-4. **Conflict & auth expiry handling**: distinguish `401`/`4xx` (needs sign-in or user fix) from transient `5xx`/network errors so unrecoverable requests don't burn retries.
